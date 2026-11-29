@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5e9f2">
+<title>izna Statistics Central</title>
+<style>
+:root{--bg:#fbf8fb;--card:#fff;--ink:#211b25;--muted:#766b79;--line:#eee5ee;--pink:#d65b9a;--plum:#65405f;--soft:#f8eaf2;--shadow:0 12px 36px #4b24400d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f8edf4 0,#fbf8fb 360px);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--plum);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0 22px}.brand{font-weight:850;letter-spacing:-.04em;font-size:23px}.brand span{color:var(--pink)}.tag{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.hero{background:linear-gradient(120deg,#44283f,#8b4e78 58%,#d66b9e);color:white;border-radius:26px;padding:34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"iz";position:absolute;right:32px;top:-55px;font-size:250px;line-height:1;font-weight:900;color:#ffffff12;letter-spacing:-.1em}.hero .eyebrow{font-size:11px;letter-spacing:.2em;font-weight:800;opacity:.8}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1;margin:12px 0}.hero p{max-width:570px;color:#f7eaf2;margin:0}.hero-foot{margin-top:22px;display:flex;gap:9px;flex-wrap:wrap}.pill{border:1px solid #ffffff55;border-radius:999px;padding:6px 11px;font-size:12px;color:white}
+.notice{margin:16px 0;background:#fff8e9;border:1px solid #f2dfb6;color:#6e5527;border-radius:14px;padding:12px 15px;font-size:13px}
+.section{margin-top:30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}.section h2{font-size:21px;letter-spacing:-.03em;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.metric-label{font-size:12px;color:var(--muted);font-weight:650}.metric{font-size:29px;font-weight:850;letter-spacing:-.04em;margin:6px 0 1px}.metric-date{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}.tab.active{background:var(--plum);border-color:var(--plum);color:white}
+.panel{display:none}.panel.active{display:block}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}td:last-child,th:last-child{text-align:right}.empty{color:var(--muted);padding:22px 5px;text-align:center;font-size:13px}
+.link-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source{display:block;padding:13px;border:1px solid var(--line);border-radius:13px;background:white}.source strong{display:block;font-size:14px}.source small{color:var(--muted)}
+footer{margin:35px 0 12px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.wrap{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.hero{padding:26px}.hero:after{right:8px;font-size:180px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:24px}.link-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><div class="brand">izna <span>central</span></div><div class="tag">THE NAYA STATISTICS ARCHIVE</div></div><div class="tag">COMMUNITY TRACKER</div></header>
+<section class="hero"><div class="eyebrow">IZNA · MUSIC · MOMENTS · MILESTONES</div><h1>Statistics Central</h1><p>A fan-maintained archive for izna's streaming, music videos, charts, sales, social growth and achievements.</p><div class="hero-foot"><span class="pill">Community maintained</span><span class="pill">Sources linked</span><span class="pill">Updated through GitHub</span></div></section>
+<div class="notice"><strong>Data note:</strong> Figures are only as current as their recorded date. Check each source before reposting. Blank values mean they have not yet been verified.</div>
+<section class="section"><div class="section-head"><div><h2>Group snapshot</h2><div class="sub">Latest verified entries in the shared data file</div></div><div class="sub" id="updated">Loading update date…</div></div><div class="grid" id="overview"></div></section>
+<section class="section"><div class="section-head"><div><h2>Explore statistics</h2><div class="sub">Choose a category to view the current records</div></div></div>
+<nav class="tabs" aria-label="Statistics categories">
+<button class="tab active" data-tab="streaming">Streaming</button><button class="tab" data-tab="videos">Music videos</button><button class="tab" data-tab="charts">Charts</button><button class="tab" data-tab="sales">Album sales</button><button class="tab" data-tab="social">Social media</button><button class="tab" data-tab="awards">Achievements</button>
+</nav>
+<div id="streaming" class="panel active"><div class="two"><div class="card"><h3>Spotify song streams</h3><div class="sub">Enter cumulative streams and snapshot dates in stats.json.</div><div class="table-wrap" id="songs"></div></div><div class="card"><h3>Streaming sources</h3><div class="sub">Official and third-party tracking links</div><div id="streamlinks"></div></div></div></div>
+<div id="videos" class="panel"><div class="card"><h3>Music video performance</h3><div class="sub">YouTube views, Spotify music-video chart positions and milestone dates.</div><div class="table-wrap" id="videos-table"></div></div></div>
+<div id="charts" class="panel"><div class="card"><h3>Chart positions</h3><div class="sub">Country, chart, song, position and date.</div><div class="table-wrap" id="charts-table"></div></div></div>
+<div id="sales" class="panel"><div class="card"><h3>Album sales</h3><div class="sub">Keep Hanteo and Circle figures separate; they measure sales differently.</div><div class="table-wrap" id="sales-table"></div></div></div>
+<div id="social" class="panel"><div class="card"><h3>Social media growth</h3><div class="sub">Follower and subscriber snapshots.</div><div class="table-wrap" id="social-table"></div></div></div>
+<div id="awards" class="panel"><div class="card"><h3>Awards, nominations and records</h3><div class="sub">Add a source link and date for every entry.</div><div class="table-wrap" id="awards-table"></div></div></div>
+</section>
+<section class="section"><div class="section-head"><div><h2>Tracking sources</h2><div class="sub">Open the source to verify the latest numbers</div></div></div><div class="link-list" id="sources"></div></section>
+<footer><span>Unofficial fan-made project · Not affiliated with izna or their agency.</span><span>Data file: <a href="stats.json">stats.json</a> · <a href="https://github.com/">GitHub</a></span></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(v){return v===null||v===undefined||v===""?"—":esc(v)}
+function table(rows,cols){if(!rows||!rows.length)return '<div class="empty">No verified entries yet. Add records to <code>stats.json</code>.</div>';return '<table><thead><tr>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+fmt(r[c[0]])+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function links(rows){return (rows||[]).map(x=>'<a class="source" target="_blank" rel="noopener" href="'+esc(x.url)+'"><strong>'+esc(x.name)+'</strong><small>'+esc(x.description||"Open source")+'</small></a>').join('')||'<div class="empty">No links added.</div>'}
+fetch('stats.json').then(r=>{if(!r.ok)throw Error('stats.json not found');return r.json()}).then(d=>{
+$('updated').textContent='Last data update: '+(d.last_updated||'Not set');
+$('overview').innerHTML=(d.overview||[]).map(x=>'<div class="card"><div class="metric-label">'+esc(x.label)+'</div><div class="metric">'+fmt(x.value)+'</div><div class="metric-date">'+esc(x.as_of||'Date not recorded')+'</div></div>').join('')||'<div class="empty">Add overview metrics to stats.json.</div>';
+$('songs').innerHTML=table(d.songs,[['song','Song'],['streams','Streams'],['as_of','As of']]);
+$('streamlinks').innerHTML=links((d.sources||[]).filter(x=>x.category==='streaming'));
+$('videos-table').innerHTML=table(d.music_videos,[['title','Video'],['youtube_views','YouTube views'],['spotify_chart','Spotify MV chart'],['as_of','As of']]);
+$('charts-table').innerHTML=table(d.charts,[['country','Country'],['chart','Chart'],['song','Song'],['position','Position'],['as_of','Date']]);
+$('sales-table').innerHTML=table(d.sales,[['album','Album'],['chart','Source'],['sales','Sales'],['period','Period'],['as_of','As of']]);
+$('social-table').innerHTML=table(d.social,[['platform','Platform'],['followers','Followers / subscribers'],['as_of','As of']]);
+$('awards-table').innerHTML=table(d.achievements,[['date','Date'],['event','Event / record'],['result','Result'],['source','Source']]);
+$('sources').innerHTML=links(d.sources);
+}).catch(e=>{console.error(e);$('updated').textContent='Could not load stats.json';$('overview').innerHTML='<div class="empty">Please keep index.html and stats.json together in the repository.</div>'});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+</script>
+</body></html>
