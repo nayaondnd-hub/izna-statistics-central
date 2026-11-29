@@ -1,0 +1,100 @@
+
+{
+  "last_updated": "2026-11-29",
+  "overview": [
+    {
+      "label": "Spotify monthly listeners",
+      "value": "—",
+      "as_of": "Not yet verified"
+    },
+    {
+      "label": "Spotify followers",
+      "value": "—",
+      "as_of": "Not yet verified"
+    },
+    {
+      "label": "YouTube subscribers",
+      "value": "—",
+      "as_of": "Not yet verified"
+    },
+    {
+      "label": "Total album sales",
+      "value": "—",
+      "as_of": "Not yet verified"
+    }
+  ],
+  "songs": [],
+  "music_videos": [],
+  "charts": [],
+  "sales": [],
+  "social": [],
+  "achievements": [],
+  "sources": [
+    {
+      "name": "Spotify Charts",
+      "url": "https://charts.spotify.com/",
+      "description": "Official Spotify charts",
+      "category": "streaming"
+    },
+    {
+      "name": "Spotify Artist Profile",
+      "url": "https://open.spotify.com/",
+      "description": "Artist profile and releases",
+      "category": "streaming"
+    },
+    {
+      "name": "YouTube Official Channel",
+      "url": "https://www.youtube.com/@izna_offcl",
+      "description": "Official videos and channel metrics",
+      "category": "video"
+    },
+    {
+      "name": "Circle Chart",
+      "url": "https://circlechart.kr/",
+      "description": "Korean album and digital charts",
+      "category": "sales"
+    },
+    {
+      "name": "Hanteo Chart",
+      "url": "https://www.hanteochart.com/",
+      "description": "Album sales chart",
+      "category": "sales"
+    },
+    {
+      "name": "Melon",
+      "url": "https://www.melon.com/chart/",
+      "description": "Korean music chart",
+      "category": "charts"
+    },
+    {
+      "name": "Genie",
+      "url": "https://www.genie.co.kr/chart/",
+      "description": "Korean music chart",
+      "category": "charts"
+    },
+    {
+      "name": "Bugs",
+      "url": "https://music.bugs.co.kr/chart",
+      "description": "Korean music chart",
+      "category": "charts"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/izna_offcl/",
+      "description": "Official account",
+      "category": "social"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@izna_offcl",
+      "description": "Official account",
+      "category": "social"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/izna_offcl",
+      "description": "Official account",
+      "category": "social"
+    }
+  ]
+}
